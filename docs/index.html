@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI UGC Video Generator — 3-Beat Hook, Demo &amp; Payoff Workbench | Movoa</title>
+  <meta name="description" content="Unlimited AI video generator with sound: on paid plans the tenth take of a shot costs what the first did, and your first clip is free to make right now. Interactive 9:16 UGC ad script and native-audio beat planner." />
+  <style>
+    body { font-family: system-ui, sans-serif; background:#0c0f15; color:#edf2f7; max-width:900px; margin:0 auto; padding:28px 20px; line-height:1.6; }
+    a { color:#63b3ed; }
+    .card { background:#151a23; border:1px solid #2a3446; border-radius:12px; padding:18px; margin:18px 0; }
+    label { display:block; font-size:0.86rem; color:#a0aec0; margin-top:10px; }
+    input, select { width:100%; background:#0a0d12; color:#edf2f7; border:1px solid #2a3446; border-radius:8px; padding:9px 11px; font:inherit; margin-top:4px; }
+    button { background:#63b3ed; color:#09111a; border:0; border-radius:8px; padding:10px 16px; font-weight:600; cursor:pointer; margin-top:14px; }
+    pre { background:#090c11; border:1px solid #2a3446; border-radius:8px; padding:14px; white-space:pre-wrap; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>AI UGC Video Generator — 3-Beat Hook, Demo &amp; Payoff Workbench</h1>
+  <p>
+    Unlimited AI video generator with sound: on paid plans the tenth take of a shot costs what the first did, and your first clip is free to make right now.
+    Plan 9:16 creator hooks, hands-on product demos, and spoken audio payoffs ready to paste into Movoa's
+    <a href="https://movoa.ai/video/ai-ugc-video-generator">AI UGC video generator</a>.
+  </p>
+
+  <div class="card">
+    <label for="prod">Product or offer</label>
+    <input id="prod" value="Portable stainless-steel espresso press" />
+    <label for="pain">Viewer pain point for the opening hook</label>
+    <input id="pain" value="paying $7 for lukewarm airport coffee every morning" />
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div>
+        <label for="dur">Target duration (8–30s)</label>
+        <input id="dur" type="number" min="8" max="30" value="15" />
+      </div>
+      <div>
+        <label for="ratio">Aspect ratio</label>
+        <select id="ratio"><option>9:16</option><option>16:9</option><option>1:1</option></select>
+      </div>
+    </div>
+    <button id="genBtn" type="button">Build 3-Beat UGC Prompt</button>
+    <pre id="ugcOut" style="margin-top:14px;"></pre>
+  </div>
+
+  <div class="card">
+    <h2>Official Movoa Resources</h2>
+    <ul>
+      <li>Dedicated UGC workspace: <a href="https://movoa.ai/video/ai-ugc-video-generator">AI UGC video generator</a></li>
+      <li>Main studio: <a href="https://movoa.ai/">https://movoa.ai/</a></li>
+      <li>Pricing &amp; plans: <a href="https://movoa.ai/pricing">https://movoa.ai/pricing</a></li>
+      <li>Product video workspace: <a href="https://movoa.ai/video/ai-product-video-generator">https://movoa.ai/video/ai-product-video-generator</a></li>
+      <li>Script to video workspace: <a href="https://movoa.ai/video/script-to-video-ai">https://movoa.ai/video/script-to-video-ai</a></li>
+      <li>Native audio workspace: <a href="https://movoa.ai/video/ai-video-with-audio">https://movoa.ai/video/ai-video-with-audio</a></li>
+      <li>MCP setup: <a href="https://movoa.ai/mcp">https://movoa.ai/mcp</a></li>
+      <li>Source code: <a href="https://github.com/abirhasan7636/movoa-ugc-video-workbench">https://github.com/abirhasan7636/movoa-ugc-video-workbench</a></li>
+    </ul>
+  </div>
+
+  <script>
+    function buildUgc() {
+      const p = document.getElementById('prod').value.trim() || 'Ceramic pour-over kettle';
+      const pain = document.getElementById('pain').value.trim() || 'rushing every morning';
+      const dur = Math.max(8, Math.min(30, Number(document.getElementById('dur').value) || 15));
+      const ratio = document.getElementById('ratio').value;
+      const s1 = Math.max(3, Math.round(dur * 0.25));
+      const s2 = Math.max(4, Math.round(dur * 0.45));
+      const s3 = Math.max(3, dur - s1 - s2);
+      document.getElementById('ugcOut').textContent = [
+        `[Beat 1 | 0-${s1}s | Hook | ${ratio}] Handheld natural-light close-up. Creator holds ${p} toward camera reacting to ${pain}. Audio: direct first-person spoken hook, crisp room tone.`,
+        `[Beat 2 | ${s1}-${s1+s2}s | Demo | ${ratio}] Steady tabletop medium shot showing ${p} in live everyday use with visible before/after result. Audio: crisp tactile foley + concise 2-sentence voiceover.`,
+        `[Beat 3 | ${s1+s2}-${dur}s | Payoff | ${ratio}] Eye-level reaction shot framing finished result with ${p} legible on screen. Audio: warm closing takeaway with clean audio tail.`
+      ].join('\n\n');
+    }
+    document.getElementById('genBtn').addEventListener('click', buildUgc);
+    buildUgc();
+  </script>
+</body>
+</html>
